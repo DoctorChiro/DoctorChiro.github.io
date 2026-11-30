@@ -19,6 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    (function(){try{var t=localStorage.getItem("dc-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -44,16 +47,19 @@
           <span class="brand-sub">دکتر علیرضا مسعودی</span>
         </span>
       </a>
-      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-      <nav aria-label="منوی اصلی">
-        <ul class="nav-links">
-          <li><a href="/">خانه</a></li>
-          <li><a href="/#services">خدمات</a></li>
-          <li><a href="/#about">درباره دکتر</a></li>
-          <li><a href="/blog/" class="active">بلاگ</a></li>
-          <li><a href="/#contact" class="nav-cta">رزرو نوبت</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="منوی اصلی">
+          <ul class="nav-links">
+            <li><a href="/">خانه</a></li>
+            <li><a href="/#services">خدمات</a></li>
+            <li><a href="/#about">درباره دکتر</a></li>
+            <li><a href="/blog/" class="active">بلاگ</a></li>
+            <li><a href="/#contact" class="nav-cta">رزرو نوبت</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="تغییر حالت روز و شب" aria-pressed="false">🌙 شب</button>
+        <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      </div>
     </div>
   </header>
 
