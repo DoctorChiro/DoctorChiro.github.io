@@ -217,7 +217,7 @@
         </div>
 
         <div class="pillars-grid">
-          <article class="pillar-card">
+          <article class="pillar-card" data-reveal style="--delay:0ms">
             <span class="pillar-num">۰۱ — ساختار و ستون فقرات</span>
             <h3>کایروپرکتیک و اصلاح مهره‌ها</h3>
             <p>تنظیم دقیق مفاصل و مهره‌ها برای آزادسازی فشار از روی ریشه‌های عصبی و بازگرداندن حرکت طبیعی بدن.</p>
@@ -228,7 +228,7 @@
             </ul>
           </article>
 
-          <article class="pillar-card">
+          <article class="pillar-card" data-reveal style="--delay:90ms">
             <span class="pillar-num">۰۲ — سیستم عصبی و تعادل درونی</span>
             <h3>انرژی درمانی و رهاسازی تنش</h3>
             <p>آرام‌سازی سیستم عصبی و پاکسازی انسدادهای انرژی برای کاهش اسپاسم‌های مقاوم و تسریع روند ترمیم طبیعی.</p>
@@ -240,7 +240,7 @@
           </article>
         </div>
 
-        <div class="supporting-strip">
+        <div class="supporting-strip" data-reveal style="--delay:150ms">
           <div>
             <h3>اصلاح پوسچر و حرکات اصلاحی</h3>
             <p>ارزیابی ناهنجاری‌های قامتی مانند قوز پشتی، گودی کمر و انحراف شانه همراه با تمرین‌های ساده روزانه برای پیشگیری از بازگشت درد.</p>
@@ -250,10 +250,106 @@
       </div>
     </section>
 
+    <!-- Interactive Spine Explorer -->
+    <section id="spine-explorer" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2>بررسی تعاملی نواحی ستون فقرات</h2>
+          <p>روی هر بخش از ستون فقرات کلیک کنید تا علائم رایج و روش درمان آن را ببینید</p>
+        </div>
+
+        <div class="spine-explorer" data-reveal>
+          <div class="spine-diagram-wrap">
+            <svg class="spine-svg" viewBox="0 0 180 390" role="img" aria-label="نمودار تعاملی ستون فقرات">
+              <!-- Cervical C1-C7 -->
+              <g class="spine-region active" data-region="cervical" tabindex="0" role="button" aria-label="ناحیه گردنی">
+                <rect x="72" y="14" width="36" height="14" rx="5"/>
+                <rect x="69" y="32" width="42" height="14" rx="5"/>
+                <rect x="67" y="50" width="46" height="15" rx="5"/>
+                <rect x="65" y="69" width="50" height="15" rx="5"/>
+              </g>
+              <!-- Thoracic T1-T12 -->
+              <g class="spine-region" data-region="thoracic" tabindex="0" role="button" aria-label="ناحیه پشتی">
+                <rect x="62" y="92" width="56" height="16" rx="5"/>
+                <rect x="60" y="112" width="60" height="16" rx="5"/>
+                <rect x="59" y="132" width="62" height="17" rx="5"/>
+                <rect x="59" y="153" width="62" height="17" rx="5"/>
+                <rect x="58" y="174" width="64" height="17" rx="5"/>
+              </g>
+              <!-- Lumbar L1-L5 -->
+              <g class="spine-region" data-region="lumbar" tabindex="0" role="button" aria-label="ناحیه کمری">
+                <rect x="55" y="199" width="70" height="20" rx="6"/>
+                <rect x="54" y="223" width="72" height="20" rx="6"/>
+                <rect x="53" y="247" width="74" height="21" rx="6"/>
+                <rect x="52" y="272" width="76" height="21" rx="6"/>
+              </g>
+              <!-- Sacral / Sciatic -->
+              <g class="spine-region" data-region="sacral" tabindex="0" role="button" aria-label="لگن و سیاتیک">
+                <path d="M46 302 C46 297 52 296 90 296 C128 296 134 297 134 302 L116 364 C108 378 72 378 64 364 Z"/>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="spine-tabs" role="tablist" aria-label="نواحی ستون فقرات">
+              <button class="spine-tab active" type="button" role="tab" aria-selected="true" data-region="cervical">گردن</button>
+              <button class="spine-tab" type="button" role="tab" aria-selected="false" data-region="thoracic">پشت و کتف</button>
+              <button class="spine-tab" type="button" role="tab" aria-selected="false" data-region="lumbar">کمر و دیسک</button>
+              <button class="spine-tab" type="button" role="tab" aria-selected="false" data-region="sacral">لگن و سیاتیک</button>
+            </div>
+            <div id="spine-panel" class="spine-panel">
+              <h3>ناحیه گردنی (مهره‌های C1 تا C7)</h3>
+              <p>خم شدن مداوم سر هنگام کار با موبایل و لپ‌تاپ یا استرس‌های روزانه باعث فشار به مهره‌های گردنی و اسپاسم عضلات شانه می‌شود.</p>
+              <div class="spine-tags">
+                <span class="spine-tag-item">گردن‌درد و خشکی شانه</span>
+                <span class="spine-tag-item">سردردهای تنشی</span>
+                <span class="spine-tag-item">گزگز دست‌ها</span>
+                <span class="spine-tag-item">تنظیم ملایم گردن</span>
+              </div>
+              <a href="#contact" class="btn btn-primary">رزرو ارزیابی این ناحیه</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Session Journey -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2>مسیر یک جلسه درمان در کلینیک دکتر کایرو</h2>
+          <p>روند شفاف از ارزیابی اولیه تا بازگشت پایدار تعادل بدن</p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-step" data-reveal style="--delay:0ms">
+            <span class="journey-num">۰۱</span>
+            <h3>ارزیابی ستون فقرات</h3>
+            <p>بررسی پوسچر، دامنه حرکتی مهره‌ها و نقاط فشار عصبی پیش از هر اقدام درمانی.</p>
+          </div>
+          <div class="journey-step" data-reveal style="--delay:80ms">
+            <span class="journey-num">۰۲</span>
+            <h3>تنظیم کایروپرکتیک</h3>
+            <p>اصلاح دقیق و کنترل‌شده مهره‌ها برای رفع فشار مکانیکی و آزادسازی مفاصل.</p>
+          </div>
+          <div class="journey-step" data-reveal style="--delay:160ms">
+            <span class="journey-num">۰۳</span>
+            <h3>انرژی درمانی</h3>
+            <p>آرام‌سازی سیستم عصبی و رهاسازی اسپاسم‌های عمیق عضلانی برای ماندگاری نتیجه.</p>
+          </div>
+          <div class="journey-step" data-reveal style="--delay:240ms">
+            <span class="journey-num">۰۴</span>
+            <h3>برنامه مراقبت خانگی</h3>
+            <p>ارائه تمرین‌های ساده اصلاحی و نکات نشستن و خوابیدن متناسب با سبک زندگی شما.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- About -->
     <section id="about" class="section">
       <div class="container">
-        <div class="about-box">
+        <div class="about-box" data-reveal>
           <div>
             <span class="eyebrow">درباره پزشک</span>
             <h2 style="margin:0 0 1rem;color:var(--text);font-size:1.7rem;">دکتر علیرضا مسعودی (دکتر کایرو)</h2>
@@ -342,34 +438,40 @@
           <p>پاسخ به رایج‌ترین سوالات درباره جلسات کایروپرکتیک و انرژی درمانی</p>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list" data-reveal>
           <div class="faq-item open">
             <button class="faq-question" type="button" aria-expanded="true">
               <span>آیا درمان کایروپرکتیک دردناک است؟</span>
-              <span>+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              خیر؛ تنظیمات کایروپرکتیک با حرکات کنترل‌شده و دقیق انجام می‌شود و اغلب مراجعه‌کنندگان بلافاصله پس از جلسه احساس سبکی و آزادی حرکت دارند.
+            <div class="faq-answer-wrap">
+              <div class="faq-answer">
+                خیر؛ تنظیمات کایروپرکتیک با حرکات کنترل‌شده و دقیق انجام می‌شود و اغلب مراجعه‌کنندگان بلافاصله پس از جلسه احساس سبکی و آزادی حرکت دارند.
+              </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>تعداد جلسات مورد نیاز چقدر است؟</span>
-              <span>+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              تعداد جلسات بسته به شدت مشکل، سن و وضعیت ستون فقرات شما در جلسه اول ارزیابی و به‌صورت شفاف مشخص می‌شود.
+            <div class="faq-answer-wrap">
+              <div class="faq-answer">
+                تعداد جلسات بسته به شدت مشکل، سن و وضعیت ستون فقرات شما در جلسه اول ارزیابی و به‌صورت شفاف مشخص می‌شود.
+              </div>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>چگونه می‌توانم با دکتر علیرضا مسعودی در ارتباط باشم؟</span>
-              <span>+</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              از طریق تماس تلفنی یا واتساپ با شماره‌های <span class="ltr-num">+989104556729</span> و <span class="ltr-num">09044522460</span> و همچنین صفحه اینستاگرام <strong>@doctor.chiro</strong>.
+            <div class="faq-answer-wrap">
+              <div class="faq-answer">
+                از طریق تماس تلفنی یا واتساپ با شماره‌های <span class="ltr-num">+989104556729</span> و <span class="ltr-num">09044522460</span> و همچنین صفحه اینستاگرام <strong>@doctor.chiro</strong>.
+              </div>
             </div>
           </div>
         </div>
@@ -420,6 +522,11 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-sticky-bar" aria-label="دسترسی سریع تماس">
+    <a href="tel:+989104556729" class="btn btn-primary">تماس مستقیم</a>
+    <a href="https://wa.me/989104556729" target="_blank" rel="noopener noreferrer" class="btn btn-outline">پیام در واتساپ</a>
+  </div>
 
   <script src="/assets/js/main.js" defer></script>
 </body>
