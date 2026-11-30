@@ -251,65 +251,6 @@
       </div>
     </section>
 
-    <!-- 3D Human Anatomy & Spine Explorer -->
-    <section id="anatomy-3d" class="section">
-      <div class="container">
-        <div class="section-header" data-reveal style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none;">
-          <div style="max-width:640px;">
-            <h2>اطلس ۳بعدی بدن انسان، ستون فقرات و مراکز انرژی</h2>
-            <p>مدل را بچرخانید، هر بخش یا لایه را که نخواستید مخفی کنید و روی مهره‌ها، اعصاب یا اندام‌ها کلیک کنید</p>
-          </div>
-          <a href="/anatomy/" class="btn btn-outline">باز کردن نمای تمام‌صفحه مطب</a>
-        </div>
-
-        <div class="anatomy-studio" data-anatomy-root data-reveal>
-          <div class="anatomy-stage">
-            <div class="anatomy-toolbar">
-              <div class="anatomy-presets" aria-label="زاویه دوربین">
-                <button class="anatomy-btn active" type="button" data-cam-preset="full">کل بدن</button>
-                <button class="anatomy-btn" type="button" data-cam-preset="spine">ستون فقرات</button>
-                <button class="anatomy-btn" type="button" data-cam-preset="cervical">گردن</button>
-                <button class="anatomy-btn" type="button" data-cam-preset="lumbar">کمر و سیاتیک</button>
-                <button class="anatomy-btn" type="button" data-cam-preset="organs">اندام‌های داخلی</button>
-              </div>
-              <div class="anatomy-presets">
-                <button class="anatomy-btn" type="button" data-auto-rotate>چرخش خودکار</button>
-                <button class="anatomy-btn" type="button" data-fullscreen-btn>تمام‌صفحه</button>
-              </div>
-            </div>
-            <div class="anatomy-canvas-box" data-anatomy-canvas></div>
-            <div class="anatomy-hint">برای چرخش بکشید · اسکرول برای زوم · کلیک روی مهره یا عضو</div>
-          </div>
-
-          <aside class="anatomy-sidebar" aria-label="کنترل لایه‌ها و اطلاعات بالینی">
-            <div>
-              <h3 class="layer-group-title">لایه‌های اصلی (نمایش / مخفی‌سازی)</h3>
-              <div class="layer-switches">
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="spine"> ستون فقرات و دیسک</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="skeleton"> اسکلت کامل</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="nerves"> شبکه عصبی و سیاتیک</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="organs"> اندام‌های داخلی</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="muscles"> لایه عضلانی</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="chakras"> مراکز انرژی</label>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="layer-group-title">بخش‌های استخوانی قابل حذف</h3>
-              <div class="layer-switches">
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="skull"> جمجمه</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="ribcage"> قفسه سینه</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="arms"> دست‌ها</label>
-                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="legs"> پاها</label>
-              </div>
-            </div>
-
-            <div class="anatomy-panel" data-anatomy-panel></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
     <!-- 4-Step Session Journey -->
     <section class="section section-alt">
       <div class="container">
@@ -526,6 +467,5 @@
   </div>
 
   <script src="/assets/js/main.js?v=4" defer></script>
-  <script type="module" src="/assets/js/anatomy-3d.js?v=4"></script>
 </body>
 </html>
