@@ -182,6 +182,15 @@ function initAnatomyViewer(rootEl) {
   const bodyRoot = new THREE.Group();
   scene.add(bodyRoot);
 
+  // Subtle anatomical pedestal ring under feet
+  const pedestal = new THREE.Mesh(
+    new THREE.RingGeometry(0.42, 0.46, 48),
+    new THREE.MeshBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+  );
+  pedestal.rotation.x = -Math.PI / 2;
+  pedestal.position.y = -0.04;
+  scene.add(pedestal);
+
   const layers = {
     skeleton: new THREE.Group(),
     spine: new THREE.Group(),
