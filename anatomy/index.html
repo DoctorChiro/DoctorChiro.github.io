@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=5">
   <script>
     (function(){try{var t=localStorage.getItem("dc-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
   </script>
@@ -95,24 +95,52 @@
 
         <aside class="anatomy-sidebar" aria-label="کنترل لایه‌ها و اطلاعات بالینی">
           <div>
-            <h2 class="layer-group-title">لایه‌های اصلی (نمایش / مخفی‌سازی)</h2>
-            <div class="layer-switches">
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="spine"> ستون فقرات و دیسک</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="skeleton"> اسکلت کامل</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="nerves"> شبکه عصبی و سیاتیک</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="organs"> اندام‌های داخلی</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="muscles"> لایه عضلانی نیمه‌شفاف</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="chakras"> مراکز انرژی (چاکراها)</label>
+            <input type="search" class="anatomy-search" data-anatomy-search placeholder="جستجوی عضو یا مهره (مثلاً: قلب، سیاتیک، کمر)..." aria-label="جستجوی عضو یا مهره">
+          </div>
+
+          <div>
+            <h2 class="layer-group-title">شفافیت سیستم‌های بدن (سبک Zygote Body)</h2>
+            <div class="zygote-sliders">
+              <label class="zygote-slider-row">
+                <span>عضلات و پوسته بدن</span>
+                <span class="zygote-val" data-opacity-val="muscles">20%</span>
+                <input type="range" min="0" max="100" value="20" data-layer-opacity="muscles">
+              </label>
+              <label class="zygote-slider-row">
+                <span>اسکلت و استخوان‌بندی</span>
+                <span class="zygote-val" data-opacity-val="skeleton">100%</span>
+                <input type="range" min="0" max="100" value="100" data-layer-opacity="skeleton">
+              </label>
+              <label class="zygote-slider-row">
+                <span>ستون فقرات و دیسک‌ها</span>
+                <span class="zygote-val" data-opacity-val="spine">100%</span>
+                <input type="range" min="0" max="100" value="100" data-layer-opacity="spine">
+              </label>
+              <label class="zygote-slider-row">
+                <span>سیستم عصبی و مغز</span>
+                <span class="zygote-val" data-opacity-val="nerves">100%</span>
+                <input type="range" min="0" max="100" value="100" data-layer-opacity="nerves">
+              </label>
+              <label class="zygote-slider-row">
+                <span>اندام‌های داخلی</span>
+                <span class="zygote-val" data-opacity-val="organs">100%</span>
+                <input type="range" min="0" max="100" value="100" data-layer-opacity="organs">
+              </label>
+              <label class="zygote-slider-row">
+                <span>مراکز انرژی (چاکراها)</span>
+                <span class="zygote-val" data-opacity-val="chakras">100%</span>
+                <input type="range" min="0" max="100" value="100" data-layer-opacity="chakras">
+              </label>
             </div>
           </div>
 
           <div>
-            <h2 class="layer-group-title">بخش‌های استخوانی قابل حذف</h2>
+            <h2 class="layer-group-title">حذف یا نمایش بخش‌های استخوانی</h2>
             <div class="layer-switches">
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="skull"> جمجمه</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="ribcage"> قفسه سینه</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="arms"> دست‌ها و شانه</label>
-              <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="legs"> پاها و زانو</label>
+              <label class="layer-switch"><span>جمجمه</span><input type="checkbox" checked data-layer-toggle="skull"></label>
+              <label class="layer-switch"><span>قفسه سینه</span><input type="checkbox" checked data-layer-toggle="ribcage"></label>
+              <label class="layer-switch"><span>دست‌ها و شانه</span><input type="checkbox" checked data-layer-toggle="arms"></label>
+              <label class="layer-switch"><span>پاها و زانو</span><input type="checkbox" checked data-layer-toggle="legs"></label>
             </div>
           </div>
 
@@ -134,7 +162,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=4" defer></script>
-  <script type="module" src="/assets/js/anatomy-3d.js?v=4"></script>
+  <script src="/assets/js/main.js?v=5" defer></script>
+  <script type="module" src="/assets/js/anatomy-3d.js?v=5"></script>
 </body>
 </html>

@@ -145,6 +145,8 @@ function initAnatomyViewer(rootEl) {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(width, height);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
   canvasHost.innerHTML = "";
   canvasHost.appendChild(renderer.domElement);
 
@@ -192,10 +194,11 @@ function initAnatomyViewer(rootEl) {
     });
   const muscleMat = () =>
     new THREE.MeshPhysicalMaterial({
-      color: 0x94a3b8,
-      roughness: 0.5,
+      color: 0xb91c1c,
+      roughness: 0.42,
+      clearcoat: 0.18,
       transparent: true,
-      opacity: 0.13,
+      opacity: 0.2,
       depthWrite: false,
       side: THREE.DoubleSide
     });
@@ -614,16 +617,64 @@ function initAnatomyViewer(rootEl) {
   register(bladder, "kidneys");
   layers.organs.add(bladder);
 
-  // 9. SEMI-TRANSPARENT MUSCLE / BODY SHELL
-  const torsoShell = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.165, 0.9, 22), muscleMat());
-  torsoShell.scale.set(1.15, 1, 0.72);
-  torsoShell.position.set(0, 1.38, 0.01);
+  // 9. SCULPTED ANATOMICAL MUSCLE LAYER (Zygote-style translucent musculature)
+  const torsoProfile = [
+    new THREE.Vector2(0.01, 0.86),
+    new THREE.Vector2(0.165, 0.92),
+    new THREE.Vector2(0.145, 1.15),
+    new THREE.Vector2(0.185, 1.48),
+    new THREE.Vector2(0.215, 1.72),
+    new THREE.Vector2(0.075, 1.82),
+    new THREE.Vector2(0.068, 1.94)
+  ];
+  const torsoShell = new THREE.Mesh(new THREE.LatheGeometry(torsoProfile, 28), muscleMat());
+  torsoShell.scale.set(1.08, 1, 0.68);
   layers.muscles.add(torsoShell);
 
-  const headShell = new THREE.Mesh(new THREE.SphereGeometry(0.175, 22, 18), muscleMat());
-  headShell.scale.set(0.92, 1.12, 1.0);
-  headShell.position.set(0, 2.07, 0.01);
+  const headShell = new THREE.Mesh(new THREE.SphereGeometry(0.165, 24, 20), muscleMat());
+  headShell.scale.set(0.9, 1.12, 1.0);
+  headShell.position.set(0, 2.08, 0.01);
   layers.muscles.add(headShell);
+
+  // Pectorals, Deltoids, Biceps, Quads
+  [-1, 1].forEach((side) => {
+    const pec = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), muscleMat());
+    pec.scale.set(1.15, 0.85, 0.52);
+    pec.position.set(side * 0.09, 1.61, 0.115);
+    layers.muscles.add(pec);
+
+    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.062, 14, 14), muscleMat());
+    deltoid.scale.set(0.9, 1.25, 0.9);
+    deltoid.position.set(side * 0.245, 1.71, 0.0);
+    layers.muscles.add(deltoid);
+
+    const bicep = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 12), muscleMat());
+    bicep.scale.set(0.85, 2.6, 0.85);
+    bicep.position.set(side * 0.275, 1.52, 0.01);
+    bicep.rotation.z = side * -0.08;
+    layers.muscles.add(bicep);
+
+    const quad = new THREE.Mesh(new THREE.SphereGeometry(0.066, 14, 14), muscleMat());
+    quad.scale.set(0.92, 3.1, 0.95);
+    quad.position.set(side * 0.12, 0.63, 0.01);
+    quad.rotation.z = side * 0.04;
+    layers.muscles.add(quad);
+
+    const calf = new THREE.Mesh(new THREE.SphereGeometry(0.046, 12, 12), muscleMat());
+    calf.scale.set(0.85, 2.7, 0.95);
+    calf.position.set(side * 0.115, 0.24, -0.02);
+    layers.muscles.add(calf);
+  });
+
+  // Rectus abdominis (6-pack)
+  for (let row = 0; row < 3; row++) {
+    [-1, 1].forEach((side) => {
+      const ab = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), muscleMat());
+      ab.scale.set(0.9, 1.05, 0.45);
+      ab.position.set(side * 0.045, 1.37 - row * 0.09, 0.11);
+      layers.muscles.add(ab);
+    });
+  }
 
   // 10. 7 ENERGY CENTERS (CHAKRAS)
   const chakraSpecs = [
@@ -710,6 +761,48 @@ function initAnatomyViewer(rootEl) {
       highlightPart(hits[0].object.userData.partId);
     }
   });
+
+  // Zygote-style Layer Opacity Sliders
+  rootEl.querySelectorAll("[data-layer-opacity]").forEach((slider) => {
+    slider.addEventListener("input", () => {
+      const key = slider.dataset.layerOpacity;
+      const pct = Number(slider.value);
+      const valEl = rootEl.querySelector(`[data-opacity-val="${key}"]`);
+      if (valEl) valEl.textContent = `${pct}%`;
+
+      const group = layers[key];
+      if (!group) return;
+      group.visible = pct > 0;
+      const alpha = pct / 100;
+      group.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          obj.material.transparent = alpha < 0.99 || key === "muscles";
+          obj.material.opacity = alpha;
+          obj.material.depthWrite = alpha > 0.85 && key !== "muscles";
+          obj.material.needsUpdate = true;
+        }
+      });
+    });
+  });
+
+  // Quick Search inside Clinical Data
+  const searchInput = rootEl.querySelector("[data-anatomy-search]");
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) return;
+      const match = Object.entries(CLINICAL_DATA).find(
+        ([id, d]) =>
+          id.includes(q) ||
+          d.name.toLowerCase().includes(q) ||
+          d.region.toLowerCase().includes(q) ||
+          d.symptoms.toLowerCase().includes(q)
+      );
+      if (match) {
+        highlightPart(match[0]);
+      }
+    });
+  }
 
   rootEl.querySelectorAll("[data-layer-toggle]").forEach((input) => {
     input.addEventListener("change", () => {
