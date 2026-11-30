@@ -145,6 +145,7 @@
           <ul class="nav-links">
             <li><a href="/" class="active">خانه</a></li>
             <li><a href="#services">خدمات</a></li>
+            <li><a href="/anatomy/">آناتومی ۳بعدی</a></li>
             <li><a href="#about">درباره دکتر</a></li>
             <li><a href="/blog/">بلاگ</a></li>
             <li><a href="#faq">پرسش‌های متداول</a></li>
@@ -250,65 +251,61 @@
       </div>
     </section>
 
-    <!-- Interactive Spine Explorer -->
-    <section id="spine-explorer" class="section">
+    <!-- 3D Human Anatomy & Spine Explorer -->
+    <section id="anatomy-3d" class="section">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <h2>بررسی تعاملی نواحی ستون فقرات</h2>
-          <p>روی هر بخش از ستون فقرات کلیک کنید تا علائم رایج و روش درمان آن را ببینید</p>
+        <div class="section-header" data-reveal style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none;">
+          <div style="max-width:640px;">
+            <h2>اطلس ۳بعدی بدن انسان، ستون فقرات و مراکز انرژی</h2>
+            <p>مدل را بچرخانید، هر بخش یا لایه را که نخواستید مخفی کنید و روی مهره‌ها، اعصاب یا اندام‌ها کلیک کنید</p>
+          </div>
+          <a href="/anatomy/" class="btn btn-outline">باز کردن نمای تمام‌صفحه مطب</a>
         </div>
 
-        <div class="spine-explorer" data-reveal>
-          <div class="spine-diagram-wrap">
-            <svg class="spine-svg" viewBox="0 0 180 390" role="img" aria-label="نمودار تعاملی ستون فقرات">
-              <!-- Cervical C1-C7 -->
-              <g class="spine-region active" data-region="cervical" tabindex="0" role="button" aria-label="ناحیه گردنی">
-                <rect x="72" y="14" width="36" height="14" rx="5"/>
-                <rect x="69" y="32" width="42" height="14" rx="5"/>
-                <rect x="67" y="50" width="46" height="15" rx="5"/>
-                <rect x="65" y="69" width="50" height="15" rx="5"/>
-              </g>
-              <!-- Thoracic T1-T12 -->
-              <g class="spine-region" data-region="thoracic" tabindex="0" role="button" aria-label="ناحیه پشتی">
-                <rect x="62" y="92" width="56" height="16" rx="5"/>
-                <rect x="60" y="112" width="60" height="16" rx="5"/>
-                <rect x="59" y="132" width="62" height="17" rx="5"/>
-                <rect x="59" y="153" width="62" height="17" rx="5"/>
-                <rect x="58" y="174" width="64" height="17" rx="5"/>
-              </g>
-              <!-- Lumbar L1-L5 -->
-              <g class="spine-region" data-region="lumbar" tabindex="0" role="button" aria-label="ناحیه کمری">
-                <rect x="55" y="199" width="70" height="20" rx="6"/>
-                <rect x="54" y="223" width="72" height="20" rx="6"/>
-                <rect x="53" y="247" width="74" height="21" rx="6"/>
-                <rect x="52" y="272" width="76" height="21" rx="6"/>
-              </g>
-              <!-- Sacral / Sciatic -->
-              <g class="spine-region" data-region="sacral" tabindex="0" role="button" aria-label="لگن و سیاتیک">
-                <path d="M46 302 C46 297 52 296 90 296 C128 296 134 297 134 302 L116 364 C108 378 72 378 64 364 Z"/>
-              </g>
-            </svg>
+        <div class="anatomy-studio" data-anatomy-root data-reveal>
+          <div class="anatomy-stage">
+            <div class="anatomy-toolbar">
+              <div class="anatomy-presets" aria-label="زاویه دوربین">
+                <button class="anatomy-btn active" type="button" data-cam-preset="full">کل بدن</button>
+                <button class="anatomy-btn" type="button" data-cam-preset="spine">ستون فقرات</button>
+                <button class="anatomy-btn" type="button" data-cam-preset="cervical">گردن</button>
+                <button class="anatomy-btn" type="button" data-cam-preset="lumbar">کمر و سیاتیک</button>
+                <button class="anatomy-btn" type="button" data-cam-preset="organs">اندام‌های داخلی</button>
+              </div>
+              <div class="anatomy-presets">
+                <button class="anatomy-btn" type="button" data-auto-rotate>چرخش خودکار</button>
+                <button class="anatomy-btn" type="button" data-fullscreen-btn>تمام‌صفحه</button>
+              </div>
+            </div>
+            <div class="anatomy-canvas-box" data-anatomy-canvas></div>
+            <div class="anatomy-hint">برای چرخش بکشید · اسکرول برای زوم · کلیک روی مهره یا عضو</div>
           </div>
 
-          <div>
-            <div class="spine-tabs" role="tablist" aria-label="نواحی ستون فقرات">
-              <button class="spine-tab active" type="button" role="tab" aria-selected="true" data-region="cervical">گردن</button>
-              <button class="spine-tab" type="button" role="tab" aria-selected="false" data-region="thoracic">پشت و کتف</button>
-              <button class="spine-tab" type="button" role="tab" aria-selected="false" data-region="lumbar">کمر و دیسک</button>
-              <button class="spine-tab" type="button" role="tab" aria-selected="false" data-region="sacral">لگن و سیاتیک</button>
-            </div>
-            <div id="spine-panel" class="spine-panel">
-              <h3>ناحیه گردنی (مهره‌های C1 تا C7)</h3>
-              <p>خم شدن مداوم سر هنگام کار با موبایل و لپ‌تاپ یا استرس‌های روزانه باعث فشار به مهره‌های گردنی و اسپاسم عضلات شانه می‌شود.</p>
-              <div class="spine-tags">
-                <span class="spine-tag-item">گردن‌درد و خشکی شانه</span>
-                <span class="spine-tag-item">سردردهای تنشی</span>
-                <span class="spine-tag-item">گزگز دست‌ها</span>
-                <span class="spine-tag-item">تنظیم ملایم گردن</span>
+          <aside class="anatomy-sidebar" aria-label="کنترل لایه‌ها و اطلاعات بالینی">
+            <div>
+              <h3 class="layer-group-title">لایه‌های اصلی (نمایش / مخفی‌سازی)</h3>
+              <div class="layer-switches">
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="spine"> ستون فقرات و دیسک</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="skeleton"> اسکلت کامل</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="nerves"> شبکه عصبی و سیاتیک</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="organs"> اندام‌های داخلی</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="muscles"> لایه عضلانی</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="chakras"> مراکز انرژی</label>
               </div>
-              <a href="#contact" class="btn btn-primary">رزرو ارزیابی این ناحیه</a>
             </div>
-          </div>
+
+            <div>
+              <h3 class="layer-group-title">بخش‌های استخوانی قابل حذف</h3>
+              <div class="layer-switches">
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="skull"> جمجمه</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="ribcage"> قفسه سینه</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="arms"> دست‌ها</label>
+                <label class="layer-switch"><input type="checkbox" checked data-layer-toggle="legs"> پاها</label>
+              </div>
+            </div>
+
+            <div class="anatomy-panel" data-anatomy-panel></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -529,5 +526,6 @@
   </div>
 
   <script src="/assets/js/main.js" defer></script>
+  <script type="module" src="/assets/js/anatomy-3d.js"></script>
 </body>
 </html>
