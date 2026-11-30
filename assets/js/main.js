@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (themeBtn) {
       const isDark = theme === "dark";
       themeBtn.setAttribute("aria-pressed", String(isDark));
-      themeBtn.innerHTML = isDark ? "☀️ روز" : "🌙 شب";
+      themeBtn.textContent = isDark ? "حالت روز" : "حالت شب";
     }
   };
 
