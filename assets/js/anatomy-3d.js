@@ -1,5 +1,5 @@
-import * as THREE from "https://esm.sh/three@0.170.0";
-import { OrbitControls } from "https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+import * as THREE from "../vendor/three/three.module.min.js";
+import { OrbitControls } from "../vendor/three/OrbitControls.js";
 
 const CLINICAL_DATA = {
   skull: {
@@ -168,14 +168,15 @@ function initAnatomyViewer(rootEl) {
       emissiveIntensity: 0.35,
       roughness: 0.3
     });
-  const muscleMat = new THREE.MeshPhysicalMaterial({
-    color: 0x94a3b8,
-    roughness: 0.5,
-    transparent: true,
-    opacity: 0.14,
-    depthWrite: false,
-    side: THREE.DoubleSide
-  });
+  const muscleMat = () =>
+    new THREE.MeshPhysicalMaterial({
+      color: 0x94a3b8,
+      roughness: 0.5,
+      transparent: true,
+      opacity: 0.14,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
 
   // Layer Groups
   const bodyRoot = new THREE.Group();
